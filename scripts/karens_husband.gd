@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 160.0
+const SPEED = 85.0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var hp = 150
 var can_attack = true
@@ -46,7 +46,7 @@ func lunge(dir: float):
 	await get_tree().create_timer(0.35).timeout
 	
 	sprite.modulate = Color.WHITE
-	velocity.x = dir * 450.0
+	velocity.x = dir * 220.0
 	
 	await get_tree().create_timer(0.15).timeout
 	if player and global_position.distance_to(player.global_position) < 95:

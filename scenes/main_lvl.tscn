@@ -3,23 +3,39 @@
 [ext_resource type="Script" uid="uid://kidwoms8t2s4" path="res://scripts/main_lvl.gd" id="1_hpfhs"]
 [ext_resource type="PackedScene" uid="uid://dpsetftje75nl" path="res://scenes/Player.tscn" id="1_tacm2"]
 [ext_resource type="PackedScene" uid="uid://b3l6ej7f2pbcg" path="res://scenes/karens_husband.tscn" id="2_0i5g2"]
+[ext_resource type="Script" uid="uid://dpsr7pvp8rhcy" path="res://scripts/background.gd" id="2_7g15e"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pcw8b"]
+normal = Vector2(-1, 0)
+distance = -2.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jrtlm"]
+normal = Vector2(0.9999976, 0.0021691923)
+distance = -2.006503
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7g15e"]
+size = Vector2(321, 36)
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_rglt0"]
 
 [node name="Main-lvl" type="Node2D" unique_id=1611640455]
 script = ExtResource("1_hpfhs")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=433616909]
-offset_left = -559.0
-offset_top = -263.0
-offset_right = 564.0
-offset_bottom = 315.0
+[node name="Background" type="Node2D" parent="." unique_id=583006048]
+script = ExtResource("2_7g15e")
 
-[node name="floor" type="StaticBody2D" parent="." unique_id=1580509534]
+[node name="FloorAndWalls" type="StaticBody2D" parent="." unique_id=1580509534]
 
-[node name="l-wall" type="StaticBody2D" parent="." unique_id=306232240]
+[node name="r wall" type="CollisionShape2D" parent="FloorAndWalls" unique_id=709419284]
+position = Vector2(320, 1)
+shape = SubResource("WorldBoundaryShape2D_pcw8b")
 
-[node name="r-wall" type="StaticBody2D" parent="." unique_id=233001713]
+[node name="l wall" type="CollisionShape2D" parent="FloorAndWalls" unique_id=331049588]
+shape = SubResource("WorldBoundaryShape2D_jrtlm")
+
+[node name="floor" type="CollisionShape2D" parent="FloorAndWalls" unique_id=235671632]
+position = Vector2(160, 162)
+shape = SubResource("RectangleShape2D_7g15e")
 
 [node name="Mic" type="AudioStreamPlayer2D" parent="." unique_id=501739117]
 stream = SubResource("AudioStreamMicrophone_rglt0")
@@ -27,32 +43,40 @@ autoplay = true
 bus = &"Mic"
 
 [node name="Player" parent="." unique_id=1708830558 instance=ExtResource("1_tacm2")]
+position = Vector2(70, 120)
 
 [node name="Karens-Husband" parent="." unique_id=1350046886 instance=ExtResource("2_0i5g2")]
+position = Vector2(240, 125)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1332969867]
 
 [node name="PlayerHP" type="ProgressBar" parent="UI" unique_id=1427666584]
-offset_left = -535.0
-offset_top = -231.0
-offset_right = -404.0
-offset_bottom = -200.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 90.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 8
+show_percentage = false
 
 [node name="BossHP" type="ProgressBar" parent="UI" unique_id=741868533]
-offset_left = 379.0
-offset_top = -234.0
-offset_right = 514.0
-offset_bottom = -202.0
+offset_left = 230.0
+offset_top = 8.0
+offset_right = 312.0
+offset_bottom = 20.0
+show_percentage = false
 
 [node name="ScreamBar" type="ProgressBar" parent="UI" unique_id=1978456324]
-offset_left = -55.0
-offset_top = 259.0
-offset_right = 64.0
-offset_bottom = 286.0
+offset_left = 110.0
+offset_top = 160.0
+offset_right = 210.0
+offset_bottom = 172.0
+show_percentage = false
 
 [node name="CenterText" type="Label" parent="UI" unique_id=1767562368]
 anchors_preset = -1
 anchor_right = 0.119
 anchor_bottom = 0.018000001
-offset_right = -97.088
-offset_bottom = 11.3359995
+offset_left = 16.0
+offset_top = 45.0
+offset_right = 265.91998
+offset_bottom = 131.76

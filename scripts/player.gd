@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -450.0
+const SPEED = 110.0
+const JUMP_VELOCITY = -240.0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 var hp = 100
@@ -15,6 +15,7 @@ var mic_bus_index = -1
 @onready var scream_bar = get_tree().current_scene.get_node_or_null("UI/ScreamBar")
 
 func _ready():
+	add_to_group("player")
 	mic_bus_index = AudioServer.get_bus_index("Mic")
 	if hp_bar:
 		hp_bar.max_value = 100
@@ -67,24 +68,42 @@ func punch():
 	var is_lv11 = scream_charge >= 11.0
 	var damage = 15
 	var knockback = 250.0
+	var fist_color = Color.WHITE
 	
 	if is_lv11:
 		damage = 75
 		knockback = 700.0
+		fist_color = Color.CYAN
 		scream_charge = 0.0
 		if scream_bar:
 			scream_bar.value = 0
 		sprite.modulate = Color.WHITE
-	elif randf() < 0.25: # 25% "777 JACKPOT" Gamble Crit!
+	elif randf() < 0.25:
 		damage = 40
-		sprite.modulate = Color.GOLD
-		await get_tree().create_timer(0.15).timeout
-		sprite.modulate = Color.WHITE
+		fist_color = Color.GOLD
 
+	
 	var push_dir = -1.0 if sprite.flip_h else 1.0
+	var fist = ColorRect.new()
+	fist.size = Vector2(12, 8) if is_lv11 else Vector2(8, 6)
+	fist.position = Vector2(push_dir * 8, -4)
+	fist.color = fist_color
+	add_child(fist)
+	
+	
+	sprite.position.x = push_dir * 5.0
+
+	
 	for body in punch_box.get_overlapping_bodies():
 		if body.has_method("take_damage") and body != self:
 			body.take_damage(damage, push_dir * knockback)
+
+	
+	await get_tree().create_timer(0.12).timeout
+	sprite.position.x = 0.0
+	if is_instance_valid(fist):
+		fist.queue_free()
+
 
 func take_damage(amount: int, knockback_x: float):
 	hp -= amount

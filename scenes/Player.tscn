@@ -1,14 +1,29 @@
 [gd_scene format=3 uid="uid://dpsetftje75nl"]
 
 [ext_resource type="Script" uid="uid://bkpmolq4lo4j8" path="res://scripts/player.gd" id="1_p0vlq"]
+[ext_resource type="Texture2D" uid="uid://0r5rcvqidl67" path="res://assets/Player.png" id="2_v6fml"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hpfhs"]
+size = Vector2(17.5, 16.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7g15e"]
+size = Vector2(15, 3)
 
 [node name="Player" type="CharacterBody2D" unique_id=1708830558]
+collision_layer = 2
 script = ExtResource("1_p0vlq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=493874380]
+texture = ExtResource("2_v6fml")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937662853]
+position = Vector2(0, -0.25)
+shape = SubResource("RectangleShape2D_hpfhs")
 
-[node name="Punch" type="Area2D" parent="." unique_id=7648453]
+[node name="PunchBox" type="Area2D" parent="." unique_id=7648453]
+collision_layer = 0
+collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Punch" unique_id=863616505]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PunchBox" unique_id=863616505]
+position = Vector2(0.5, 5)
+shape = SubResource("RectangleShape2D_7g15e")
