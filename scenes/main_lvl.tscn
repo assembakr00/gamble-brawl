@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://kr2cs7uyx0at"]
 
+[ext_resource type="Script" uid="uid://kidwoms8t2s4" path="res://scripts/main_lvl.gd" id="1_hpfhs"]
 [ext_resource type="PackedScene" uid="uid://dpsetftje75nl" path="res://scenes/Player.tscn" id="1_tacm2"]
 [ext_resource type="PackedScene" uid="uid://b3l6ej7f2pbcg" path="res://scenes/karens_husband.tscn" id="2_0i5g2"]
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_rglt0"]
 
 [node name="Main-lvl" type="Node2D" unique_id=1611640455]
+script = ExtResource("1_hpfhs")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=433616909]
 offset_left = -559.0

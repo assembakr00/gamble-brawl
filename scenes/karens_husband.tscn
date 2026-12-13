@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b3l6ej7f2pbcg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rglt0"]
+[ext_resource type="Script" uid="uid://niv4kxmly3yd" path="res://scripts/karens_husband.gd" id="1_0j42j"]
 
-[node name="Karens-Husband" type="Sprite2D" unique_id=1350046886]
+[node name="Karens_Husband" type="CharacterBody2D" unique_id=456388995]
+script = ExtResource("1_0j42j")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882087400]
-shape = SubResource("RectangleShape2D_rglt0")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=211998800]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1883925178]

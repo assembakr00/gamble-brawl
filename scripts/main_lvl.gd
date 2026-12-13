@@ -1,13 +1,13 @@
 extends Node2D
 
 @onready var center_text = $UI/CenterText
-@onready var boss = $Boss
+@onready var karens_husband = $Karens_Husband
 @onready var player = $Player
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
-	center_text.text = "MY WIFE SAID YOU STOLE OUR COIN!\n(Press SPACE or Scream to charge Lv.11 Punch!)"
+	center_text.text = "MY WIFE SAID YOU STOLE OUR COIN!\n(Scream or hold SPACE to charge Lv.11 Punch!)"
 	center_text.show()
 	
 	await get_tree().create_timer(2.5).timeout
@@ -28,4 +28,3 @@ func on_player_defeated():
 	get_tree().paused = true
 	center_text.text = "YOU GOT KNOCKED OUT!\n\nPress R to Retry"
 	center_text.show()
-
