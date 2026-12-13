@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://kr2cs7uyx0at"]
+
+[ext_resource type="PackedScene" uid="uid://dpsetftje75nl" path="res://scenes/Player.tscn" id="1_tacm2"]
+[ext_resource type="PackedScene" uid="uid://b3l6ej7f2pbcg" path="res://scenes/karens_husband.tscn" id="2_0i5g2"]
+
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_rglt0"]
+
+[node name="Main-lvl" type="Node2D" unique_id=1611640455]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=433616909]
+offset_left = -559.0
+offset_top = -263.0
+offset_right = 564.0
+offset_bottom = 315.0
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=1580509534]
+
+[node name="l-wall" type="StaticBody2D" parent="." unique_id=306232240]
+
+[node name="r-wall" type="StaticBody2D" parent="." unique_id=233001713]
+
+[node name="Mic" type="AudioStreamPlayer2D" parent="." unique_id=501739117]
+stream = SubResource("AudioStreamMicrophone_rglt0")
+autoplay = true
+bus = &"Mic"
+
+[node name="Player" parent="." unique_id=1708830558 instance=ExtResource("1_tacm2")]
+
+[node name="Karens-Husband" parent="." unique_id=1350046886 instance=ExtResource("2_0i5g2")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1332969867]
+
+[node name="PlayerHP" type="ProgressBar" parent="UI" unique_id=1427666584]
+offset_left = -535.0
+offset_top = -231.0
+offset_right = -404.0
+offset_bottom = -200.0
+
+[node name="BossHP" type="ProgressBar" parent="UI" unique_id=741868533]
+offset_left = 379.0
+offset_top = -234.0
+offset_right = 514.0
+offset_bottom = -202.0
+
+[node name="ScreamBar" type="ProgressBar" parent="UI" unique_id=1978456324]
+offset_left = -55.0
+offset_top = 259.0
+offset_right = 64.0
+offset_bottom = 286.0
+
+[node name="CenterText" type="Label" parent="UI" unique_id=1767562368]
+anchors_preset = -1
+anchor_right = 0.119
+anchor_bottom = 0.018000001
+offset_right = -97.088
+offset_bottom = 11.3359995

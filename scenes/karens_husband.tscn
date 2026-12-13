@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b3l6ej7f2pbcg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rglt0"]
+
+[node name="Karens-Husband" type="Sprite2D" unique_id=1350046886]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=882087400]
+shape = SubResource("RectangleShape2D_rglt0")
